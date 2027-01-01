@@ -559,10 +559,9 @@ function init(cryptoEngine) {
             // remember-me/autodecrypt links we need to try bringing the old hashes up to speed.
             originalPassword = originalPassword || hashedPassword;
             if (backwardCompatibleAttempt === 0) {
-                const updatedHashedPassword = await cryptoEngine.hashThirdRound(originalPassword, salt);
+                const updatedHashedPassword = await cryptoEngine.hashThirdRound(originalPassword, salt)
 
-                return decode(signedMsg, updatedHashedPassword, salt
-                              backwardCompatibleAttempt + 1, originalPassword);
+                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
             }
             if (backwardCompatibleAttempt === 1) {
                 let updatedHashedPassword = await cryptoEngine.hashSecondRound(originalPassword, salt);
@@ -893,4 +892,3 @@ exports.init = init;
         </script>
     </body>
 </html>
-
